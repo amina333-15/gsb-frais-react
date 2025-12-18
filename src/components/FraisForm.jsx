@@ -1,19 +1,12 @@
-import { Link } from "react-router-dom";
 import React, { useState, useEffect } from "react";
-import axios from "axios";
-import { useNavigate } from "react-router-dom";
-import { API_URL, getCurrentUser } from "../services/authService";
+import { Link } from "react-router-dom";
 import "../styles/FraisForm.css";
 
-function FraisForm({ frais = null }) {
-  const navigate = useNavigate();
-
+function FraisForm({ frais = null, onSubmit, loading, error }) {
   const [idFrais, setIdFrais] = useState(null);
   const [anneeMois, setAnneeMois] = useState("");
   const [nbJustificatifs, setNbJustificatifs] = useState("");
   const [montant, setMontant] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
 
   useEffect(() => {
     if (frais) {
@@ -24,45 +17,9 @@ function FraisForm({ frais = null }) {
     }
   }, [frais]);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setLoading(true);
-    setError("");
-
-    try {
-      const token = localStorage.getItem("token");
-      if (!token) throw new Error("Token manquant");
-
-      const fraisData = {
-        anneemois: anneeMois,
-        nbjustificatifs: parseInt(nbJustificatifs, 10),
-      };
-
-      if (frais) {
-        fraisData["id_frais"] = idFrais;
-        fraisData["montantvalide"] = parseFloat(montant);
-
-        await axios.post(`${API_URL}frais/modif`, fraisData, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-      } else {
-        fraisData["id_visiteur"] = getCurrentUser()["id_visiteur"];
-
-        await axios.post(`${API_URL}frais/ajout`, fraisData, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-      }
-
-      navigate("/dashboard");
-    } catch (err) {
-      setError(
-        err.response?.data?.message ||
-          err.message ||
-          "Erreur lors de l'enregistrement"
-      );
-    } finally {
-      setLoading(false);
-    }
+    onSubmit({ idFrais, anneeMois, nbJustificatifs, montant });
   };
 
   return (
@@ -106,11 +63,12 @@ function FraisForm({ frais = null }) {
 
         {frais && (
           <div className="form-group">
-            <Link 
-            className="frais-hors-forfait-link" 
-            to={`/frais/${idFrais}/hors-forfait`}>
+            <Link
+              className="frais-hors-forfait-link"
+              to={`/frais/${idFrais}/hors-forfait`}
+            >
               Frais hors forfait
-              </Link>
+            </Link>
           </div>
         )}
 
