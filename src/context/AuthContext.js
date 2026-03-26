@@ -26,7 +26,7 @@ export function AuthProvider({ children }) {
     setLoading(true);
     const data = await signIn(login, password);
     setUser(data.visiteur);
-    setToken(data.access_token);
+    setToken(data.token);
     setLoading(false);
     return data;
   };

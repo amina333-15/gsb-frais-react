@@ -16,6 +16,9 @@ import FraisHorsForfait from "./pages/FraisHorsForfait";
 import FraisHorsForfaitAdd from "./pages/FraisHorsForfaitAdd";
 import FraisHorsForfaitEdit from "./pages/FraisHorsForfaitEdit";
 
+//Mission 4 : Recherche visiteur
+//import Recherche from "./pages/Recherche";
+
 function App() {
   return (
     <AuthProvider>
@@ -44,6 +47,7 @@ function App() {
           <Route path="/frais/:id/hors-forfait" element={<FraisHorsForfait />} />
           <Route path="/frais/:id/hors-forfait/ajouter" element={<FraisHorsForfaitAdd />} />
           <Route path="/frais/:id/hors-forfait/modifier/:idHF" element={<FraisHorsForfaitEdit />} />
+
         </Routes>
       </Router>
     </AuthProvider>
