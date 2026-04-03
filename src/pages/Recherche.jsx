@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { API_URL } from "../services/authService";
 import RechercheTable from "../components/RechercheTable";
+import "../styles/FraisTable.css";
 
 function Recherche() {
   const [recherche, setRecherche] = useState("");
@@ -9,12 +10,11 @@ function Recherche() {
   const [loading, setLoading] = useState(true);
   const [erreur, setErreur] = useState("");
 
-  // Charger tous les visiteurs (comme ton apiSearch actuel)
   useEffect(() => {
     const fetchVisiteurs = async () => {
       try {
         const res = await axios.post(`${API_URL}rechercherVisiteur`, {
-          recherche: "" // renvoie tout
+          recherche: ""
         });
         setVisiteurs(res.data);
       } catch (err) {
@@ -27,7 +27,6 @@ function Recherche() {
     fetchVisiteurs();
   }, []);
 
-  // Filtrage côté React (comme ton FraisTable)
   const visiteursFiltres = visiteurs.filter((v) => {
     const term = recherche.toLowerCase();
 
@@ -42,15 +41,13 @@ function Recherche() {
   if (loading) return <p>Chargement...</p>;
 
   return (
-    <div>
+    <div className="frais-table-container">
       <h1>Recherche visiteur</h1>
 
-      {/* Champ de recherche */}
-      <div>
-        <label className="form-label">Nom, secteur ou laboratoire</label>
+      <div className="search-container">
+        <label>Nom, secteur ou laboratoire</label>
         <input
           type="text"
-          className="form-control"
           placeholder="Tapez un nom, un secteur ou un labo"
           value={recherche}
           onChange={(e) => setRecherche(e.target.value)}
@@ -59,7 +56,6 @@ function Recherche() {
 
       {erreur && <div className="alert alert-danger">{erreur}</div>}
 
-      {/* Tableau filtré */}
       <RechercheTable visiteurs={visiteursFiltres} />
     </div>
   );

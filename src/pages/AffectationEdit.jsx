@@ -1,7 +1,7 @@
-// src/pages/AffectationEdit.jsx
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import AffectationForm from "../components/AffectationForm";
+import "../styles/FraisForm.css";
 
 function AffectationEdit() {
   const location = useLocation();
@@ -11,11 +11,11 @@ function AffectationEdit() {
   const affectation = location.state?.affectation;
 
   if (!visiteur || !affectation) {
-    return <p className="container mt-4">Aucune affectation à modifier.</p>;
+    return <p className="frais-form-container">Aucune affectation à modifier.</p>;
   }
 
   return (
-    <div className="container mt-4">
+    <div className="frais-form-container">
       <h2>
         Modifier l’affectation de : {visiteur.prenom_visiteur}{" "}
         {visiteur.nom_visiteur}
@@ -23,7 +23,7 @@ function AffectationEdit() {
 
       <AffectationForm visiteur={visiteur} affectation={affectation} />
 
-      <button className="btn btn-secondary mt-3" onClick={() => navigate(-1)}>
+      <button className="delete-button" onClick={() => navigate(-1)}>
         Retour
       </button>
     </div>

@@ -1,27 +1,31 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import "../styles/FraisTable.css"; // tu réutilises le même CSS
 
 function Top10LaboratoireTable({ labos }) {
   return (
-    <table className="table table-striped mt-4">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Laboratoire</th>
-          <th>Total activités</th>
-        </tr>
-      </thead>
+    <div className="frais-table-container">
+      <h2></h2>
 
-      <tbody>
-        {labos.map((l, index) => (
-          <tr key={index}>
-            <td>{index + 1}</td>
-            <td>{l.nom_laboratoire}</td>
-            <td>{l.total_activites}</td>
+      <table className="frais-table">
+        <thead>
+          <tr>
+            <th className="text-center">n°</th>
+            <th>Laboratoire</th>
+            <th>Total activités</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+
+        <tbody>
+          {labos.map((l, index) => (
+            <tr key={l.nom_laboratoire}>
+              <td className="text-center">{index + 1}</td>
+              <td>{l.nom_laboratoire}</td>
+              <td>{l.total_activites}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

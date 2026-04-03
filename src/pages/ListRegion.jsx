@@ -2,6 +2,9 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { API_URL } from "../services/authService";
 import ListRegionTable from "../components/ListRegionTable";
+import "../styles/FraisTable.css";
+
+
 
 function ListRegion() {
   const [regions, setRegions] = useState([]);
@@ -10,7 +13,6 @@ function ListRegion() {
   const [loading, setLoading] = useState(false);
   const [erreur, setErreur] = useState("");
 
-  // Charger toutes les régions
   useEffect(() => {
     axios
       .get(`${API_URL}regions`)
@@ -39,14 +41,14 @@ function ListRegion() {
       <h1>Visiteurs par région</h1>
 
       {/* Sélection de la région */}
-      <div className="mb-3">
-        <label className="form-label">Choisir une région</label>
+      <div className="frais-table-container">
+        <label>Choisir une région : </label>
         <select
           className="form-control"
           value={idRegion}
           onChange={(e) => setIdRegion(e.target.value)}
         >
-          <option value="">-- Sélectionner une région --</option>
+          <option value="" className="search-container">-- Sélectionner une région --</option>
           {regions.map((r) => (
             <option key={r.id_region} value={r.id_region}>
               {r.nom_region}

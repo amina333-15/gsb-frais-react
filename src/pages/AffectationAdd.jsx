@@ -1,7 +1,7 @@
-// src/pages/AffectationAdd.jsx
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import AffectationForm from "../components/AffectationForm";
+import "../styles/FraisForm.css";   // ← ICI
 
 function AffectationAdd() {
   const location = useLocation();
@@ -10,11 +10,11 @@ function AffectationAdd() {
   const visiteur = location.state?.visiteur;
 
   if (!visiteur) {
-    return <p className="container mt-4">Aucun visiteur sélectionné.</p>;
+    return <p className="frais-form-container">Aucun visiteur sélectionné.</p>;
   }
 
   return (
-    <div className="container mt-4">
+    <div className="frais-form-container">
       <h2>
         Ajouter une affectation pour : {visiteur.prenom_visiteur}{" "}
         {visiteur.nom_visiteur}
@@ -22,7 +22,7 @@ function AffectationAdd() {
 
       <AffectationForm visiteur={visiteur} />
 
-      <button className="btn btn-secondary mt-3" onClick={() => navigate(-1)}>
+      <button className="delete-button" onClick={() => navigate(-1)}>
         Retour
       </button>
     </div>

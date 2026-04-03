@@ -59,13 +59,15 @@ function App() {
             {/* Mission 4 */}
             <Route path="/recherche" element={<Recherche />} />
             <Route path="/resultat" element={<Resultat />} />
-<Route path="/affectation" element={<AffectationAdd />} />
+            
+            <Route path="/affectation" element={<AffectationAdd />} />
+
             <Route path="/list-region" element={<ListRegion />} />
-            <Route path="/top10laboratoire" element={<Top10Laboratoires />} />
             <Route path="/FicheVisiteur" element={<FicheVisiteur />} />
 
-<Route path="/affectation/modifier" element={<AffectationEdit />} />
-<Route path="/top10laboratoire" element={<Top10Laboratoires />} />
+            
+            <Route path="/affectation/modifier" element={<AffectationEdit />} />
+<Route path="/top10-laboratoires" element={<Top10Laboratoires />} />
 
 
         </Routes>

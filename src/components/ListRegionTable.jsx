@@ -1,49 +1,46 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import "../styles/FraisTable.css";
 
 function ListRegionTable({ visiteurs }) {
-  const navigate = useNavigate();
+const navigate = useNavigate();
 
   return (
-    <table className="table table-striped mt-4">
-      <thead>
-        <tr>
-          <th>Nom</th>
-          <th>Prénom</th>
-          <th>Laboratoire</th>
-          <th>Secteur</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        {visiteurs.length === 0 ? (
+    <div className="frais-table-container">
+      <table className="frais-table">
+        <thead>
           <tr>
-            <td colSpan="5" className="text-center">Aucun visiteur</td>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Adresse</th>
+            <th>CP</th>
+            <th>Ville</th>
+            <th>Actions</th>
           </tr>
-        ) : (
-          visiteurs.map((v) => (
+        </thead>
+
+        <tbody>
+          {visiteurs.map((v) => (
             <tr key={v.id_visiteur}>
               <td>{v.nom_visiteur}</td>
               <td>{v.prenom_visiteur}</td>
-              <td>{v.nom_laboratoire}</td>
-              <td>{v.lib_secteur}</td>
-
+              <td>{v.adresse_visiteur}</td>
+              <td>{v.cp_visiteur}</td>
+              <td>{v.ville_visiteur}</td>
               <td>
-                <button
-                  className="btn btn-sm btn-primary"
-                  onClick={() =>
-                    navigate("/FicheVisiteur", { state: { visiteur: v } })
-                  }
-                >
-                  Voir affectations
-                </button>
-              </td>
+              <button
+                    className="edit-button"
+                    onClick={() =>
+                      navigate("/FicheVisiteur", { state: { visiteur: v } })
+                    }
+                  >
+                    Voir affectations
+            </button></td>
             </tr>
-          ))
-        )}
-      </tbody>
-    </table>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

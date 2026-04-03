@@ -3,6 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import { FaHome, FaTachometerAlt, FaPlusCircle, FaSignOutAlt, FaSignInAlt } from "react-icons/fa";
 import "../styles/Navbar.css"
 
+
 function Navbar() {
   const { user, logoutUser } = useAuth();
 
@@ -34,9 +35,10 @@ function Navbar() {
                 Recherche par région
               </Link>
 
-              <Link to="/Top10" className="nav-link">
-                Top10
+              <Link to="/top10-laboratoires" className="nav-link">
+                Top 10 laboratoires
               </Link>
+
             </>
           )}
         </div>

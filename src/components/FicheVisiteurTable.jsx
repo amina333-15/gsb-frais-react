@@ -1,8 +1,8 @@
-// src/components/FicheVisiteurTable.jsx
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { API_URL } from "../services/authService";
+import "../styles/FraisTable.css";
 
 function FicheVisiteurTable({ affectations, visiteur }) {
   const navigate = useNavigate();
@@ -23,58 +23,60 @@ function FicheVisiteurTable({ affectations, visiteur }) {
   };
 
   return (
-    <table className="table table-striped mt-4">
-      <thead>
-        <tr>
-          <th>Date</th>
-          <th>Région</th>
-          <th>Secteur</th>
-          <th>Rôle</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
+    <div className="frais-table-container">
+      <h2>Affectations du visiteur</h2>
 
-      <tbody>
-        {affectations.length === 0 ? (
+      <table className="frais-table">
+        <thead>
           <tr>
-            <td colSpan="5" className="text-center">
-              Aucune affectation
-            </td>
+            <th>Date</th>
+            <th>Région</th>
+            <th>Secteur</th>
+            <th>Rôle</th>
+            <th>Actions</th>
           </tr>
-        ) : (
-          affectations.map((a, index) => (
-            <tr key={index}>
-              <td>{a.jjmmaa}</td>
-              <td>{a.nom_region}</td>
-              <td>{a.lib_secteur}</td>
-              <td>{a.role_visiteur}</td>
+        </thead>
 
-              <td>
-                <button
-                  className="btn btn-sm btn-primary me-2"
-                  onClick={() =>
-                    navigate("/affectation/modifier", 
-                      { state: 
-                        { visiteur, affectation: a } })
-
-
-                  }
-                >
-                  Modifier
-                </button>
-
-                <button
-                  className="btn btn-sm btn-danger"
-                  onClick={() => supprimer(a.id_region)}
-                >
-                  Supprimer
-                </button>
+        <tbody>
+          {affectations.length === 0 ? (
+            <tr>
+              <td colSpan="5" style={{ textAlign: "center", padding: "15px" }}>
+                Aucune affectation
               </td>
             </tr>
-          ))
-        )}
-      </tbody>
-    </table>
+          ) : (
+            affectations.map((a, index) => (
+              <tr key={index}>
+                <td>{a.jjmmaa}</td>
+                <td>{a.nom_region}</td>
+                <td>{a.lib_secteur}</td>
+                <td>{a.role_visiteur}</td>
+
+                <td>
+                  <button
+                    className="edit-button"
+                    onClick={() =>
+                      navigate("/affectation/modifier", {
+                        state: { visiteur, affectation: a },
+                      })
+                    }
+                  >
+                    Modifier
+                  </button>
+
+                  <button
+                    className="delete-button"
+                    onClick={() => supprimer(a.id_region)}
+                  >
+                    Supprimer
+                  </button>
+                </td>
+              </tr>
+            ))
+          )}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
